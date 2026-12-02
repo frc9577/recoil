@@ -21,11 +21,15 @@ import com.ctre.phoenix6.hardware.TalonFXS;
 import com.ctre.phoenix6.signals.MotorArrangementValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
+import com.revrobotics.PersistMode;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SparkMaxConfig;
 
 public class IndexerBulkSubsystem extends SubsystemBase {
 
   private TalonFXS m_motorBulk;
-  private TalonFX m_motorIndexer;
+  private SparkMax m_motorIndexer;
   private Boolean m_bulkStarted = false;
   private Boolean m_bulkReversed = false;
   private Boolean m_indexerStarted = false;
@@ -58,11 +62,7 @@ public class IndexerBulkSubsystem extends SubsystemBase {
       throw new Exception("Bult transport motor is not present.");
     }
 
-    m_motorIndexer = new TalonFX(IndexerBulkConstants.kIndexerMotorCANID);
-    if (!m_motorIndexer.isConnected())
-    {
-      throw new Exception("Indexer motor is not present.");
-    }
+    m_motorIndexer = new SparkMax(IndexerBulkConstants.kIndexerMotorCANID, MotorType.kBrushless);
 
     m_motorBulk.set(0.0);
     m_motorIndexer.set(0.0);
